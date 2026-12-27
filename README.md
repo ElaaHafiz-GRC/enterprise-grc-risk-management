@@ -16,6 +16,14 @@ Northstar Paper is fictional. This exercise uses synthetic data to demonstrate a
 
 A supplier-sharing review leaves Procurement with a 20-point residual risk against a limit of 9. Select Procurement in the chart, inspect the exposure and escalate the decision. In the local version reduce the remaining likelihood to 2. The new score of 10 is still above appetite. Verify the evidence before reducing it again.
 
+## Snapshot findings
+
+15 of 50 risks exceed appetite, while only five meet the high-risk threshold. The difference matters. A moderate score can exceed a department’s mandate even as the portfolio average falls from 9.9 to 8.1.
+
+**Recommended next step** — Fund recovery and access improvements where impact and local thresholds justify action. Ask whether a falling average hides severe exposures or changes in the assessed population.
+
+These results describe the bundled synthetic exercise. Time-based values can change on local refresh or rebuild.
+
 ## Guided review
 
 1. Use the summary and chart to identify the largest concentration. Select a nonempty bar to inspect its records.
@@ -29,7 +37,7 @@ Residual score = impact × residual likelihood. Breaches use a strict greater-th
 
 The analysis and demo fixtures are in [domain.py](domain.py). Reference material is provided for context. Local scoring choices and illustrative mappings have no official standing.
 
-[NIST CSF 2.0, Appendix A](https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf) · [ISO/IEC 27001:2022](https://www.iso.org/standard/27001) · [Published applicability example for identifier context](https://www.scribd.com/document/739453992/Statement-of-Applicability-v3-1123-EXTERNAL)
+[NIST CSF 2.0, Appendix A](https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf) · [ISO/IEC 27001:2022](https://www.iso.org/standard/27001) · [ISO/IEC 27002:2022 contents, identifiers and topic names](https://cdn.standards.iteh.ai/samples/75652/f9b90f856c0d4c3dbef74cf67374d1c5/ISO-IEC-27002-2022.pdf)
 
 ## Architecture
 
