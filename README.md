@@ -1,86 +1,54 @@
-# Enterprise GRC & risk management
+# Enterprise risk committee
 
-**Which exposures exceed departmental appetite, and which control gaps should the risk committee fund first?**
+**Should Procurement accept the supplier exposure after the transfer review?**
 
-**[Live Demo](https://elaahafiz-grc.github.io/enterprise-grc-risk-management/)** · [Offline HTML](docs/index.html) · [Example executive PDF](example.pdf) · [Mobile view](mobile.png) · [Original lab](README-v1.md)
+**[Live Demo](https://elaahafiz-grc.github.io/enterprise-grc-risk-management/)** · [Offline HTML](docs/index.html) · [Analyst case study](CASE-STUDY.md) · [PDF](case-report.pdf) · [CSV](case-report.csv) · [JSON](case-report.json) · [Mobile](mobile.png)
 
-Open the self-contained demo locally by downloading `docs/index.html` and opening it in a browser. GitHub file view displays source.
+The V3 public demo runs entirely in your browser with synthetic data and session-only decisions. Download and open `docs/index.html` in a browser. Use Registers in the local edition to persist edits.
 
-The public demo runs entirely in your browser with synthetic records. Review flags are temporary. Use the local FastAPI edition to edit source records and save revisions.
+![Northstar analyst workspace](dashboard.png)
 
-![Running application dashboard](dashboard.png)
+## One-minute investigation
 
-## Case study
+Select risk 1. Move residual likelihood from 4 to 2 and try to accept. Lower it to 1, enter an accountable owner and rationale, then accept. Close the action. Check the linked evidence and retest. Set appetite to 4 and verify that acceptance requires review.
 
-Northstar Paper is fictional. This exercise uses synthetic data to demonstrate a decision process.
+**Skills** — Appetite policy, control challenge, residual simulation, acceptance authority, escalation and retesting
 
-**Skills demonstrated** — Risk quantification, appetite thresholds, departmental assessments, control testing, privacy and AI oversight
-
-A supplier-sharing review leaves Procurement with a 20-point residual risk against a limit of 9. Select Procurement in the chart, inspect the exposure and escalate the decision. In the local version reduce the remaining likelihood to 2. The new score of 10 is still above appetite. Verify the evidence before reducing it again.
-
-## Snapshot findings
-
-15 of 50 risks exceed appetite, while only five meet the high-risk threshold. The difference matters. A moderate score can exceed a department’s mandate even as the portfolio average falls from 9.9 to 8.1.
-
-**Recommended next step** — Fund recovery and access improvements where impact and local thresholds justify action. Ask whether a falling average hides severe exposures or changes in the assessed population.
-
-These results describe the bundled synthetic exercise. Time-based values can change on local refresh or rebuild.
-
-## Guided review
-
-1. Use the summary and chart to identify the largest concentration. Select a nonempty bar to inspect its records.
-2. Open a record, inspect the fields and set an analyst disposition. Close the detail pane. Export JSON to retain the full filtered selection with decisions.
-3. Export the PDF to brief a stakeholder. It summarizes the portfolio and up to seven priority records from the selection. Reset the demo to clear the review.
-4. For changes to the underlying records, run the local service below. Save a change and reopen the record to inspect revision history.
-
-## How to interpret the metrics
-
-Residual score = impact × residual likelihood. Breaches use a strict greater-than comparison with the department limit. Owner on a risk denotes the department. Unlisted departments use a flagged default limit of 10. The two previous quarters are fixed synthetic observations for the original 50 risks. Current includes subsequent additions. The 100 control assessments represent ten illustrative reference pairs across ten departments, not 100 distinct standards. The threshold tab changes the comparison without rewriting risk history.
-
-The analysis and demo fixtures are in [domain.py](domain.py). Reference material is provided for context. Local scoring choices and illustrative mappings have no official standing.
-
-[NIST CSF 2.0, Appendix A](https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf) · [ISO/IEC 27001:2022](https://www.iso.org/standard/27001) · [ISO/IEC 27002:2022 contents, identifiers and topic names](https://cdn.standards.iteh.ai/samples/75652/f9b90f856c0d4c3dbef74cf67374d1c5/ISO-IEC-27002-2022.pdf)
-
-## Architecture
+## Architecture and data boundary
 
 ```mermaid
 flowchart LR
-  UI[React and TypeScript] --> API[FastAPI validation]
-  API --> Rules[Python analysis]
-  API --> DB[(SQLite and revisions)]
-  Fixtures[Synthetic fixtures] --> Rules
-  Rules --> Snapshot[Build-time snapshot]
-  Snapshot --> Static[Isolated HTML demo]
+  Seed[Synthetic Python fixtures] --> Snapshot[Build snapshot]
+  Snapshot --> Web[Standalone React lab]
+  API[FastAPI and SQLite] --> Local[Local React lab]
+  Local --> API
+  Web --> Scenario[In-memory decisions]
+  Local --> Scenario
+  Scenario --> Reports[PDF CSV JSON]
 ```
 
-The browser demo has no backend or network dependency. It uses a build-time snapshot. Review flags live in the current tab and disappear on reload. Reset clears those flags and filters. The full-stack edition supports validated edits, optimistic version checks, transactional revisions and recalculation. Review flags remain temporary in both editions. V2 defaults to `portfolio-v2.sqlite`, leaving the original database alone. Use a new LAB_DB path for a separate exercise. Do not reuse a V1 file.
+The V3 workspace is a session simulation in both modes. Use Registers for the preserved V2 workflows. Only local register edits persist. Reload or Reset demo clears scenario decisions without deleting database edits. A static build never reads a local database. See [V2 documentation](README-v2.md) for the earlier edition. Reports include the selected case and the session trail. Use JSON for unabridged Unicode and CSV for spreadsheet-safe field values. PDF uses a printable fallback.
 
-## Installation
+## Install and test
 
-Use Python 3.12 in a fresh activated virtual environment and Node 24 or newer with npm. From the repository root run
+Use Node 24 or later, npm and Python 3.12 in an activated virtual environment.
 
 ```sh
 python -m pip install -r requirements.txt
 npm ci
 npm run build
-python -m uvicorn server:app --host 127.0.0.1 --port 8911
-```
-
-Open http://127.0.0.1:8911. The build uses Python to generate the browser snapshot directly from the fixtures. It does not export your SQLite database.
-
-## Tests and evidence
-
-```sh
 python -m pytest -q
 python -m playwright install chromium
 python capture.py
 python verify_demo.py
+python scenario_test.py
+python -m uvicorn server:app --host 127.0.0.1 --port 8911
 ```
 
-Local Windows result — 7 passed, 1 warning in 19.82s. The Starlette test client emitted a deprecation warning. Both Chromium scripts passed. The local review also ran axe-core on the initial browser dashboard and parsed the downloaded PDF. The CI workflow repeats the build, pytest and browser scripts. [View GitHub Actions runs](https://github.com/ElaaHafiz-GRC/enterprise-grc-risk-management/actions/workflows/verify.yml). Running the scripts regenerates screenshots and the PDF.
+Local Windows pytest run — 7 passed, 1 warning in 22.88s. The legacy test client generated a deprecation warning. Production build, register browser tests and both versions of the analyst walkthrough passed locally. Screenshots and example reports are regenerated by the browser scripts. [GitHub Actions](https://github.com/ElaaHafiz-GRC/enterprise-grc-risk-management/actions/workflows/verify.yml)
 
-## Boundaries and authorship
+## Limitations
 
-Ordinal scores simplify uncertainty. A closed action does not erase exposure. ISO Annex A identifiers are contextual suggestions and do not establish equivalence with CSF outcomes.
+Acceptance is a simulated decision. Scores are ordinal. Control associations use synthetic department and threat relationships. A listed control only suggests evidence to investigate. No eliminated-risk status is inferred.
 
-Synthetic, single-user loopback exercise only. No login, tenant isolation, tamper-proof history, live enforcement or assurance opinion. Keep sensitive information out of forms and downloads. PDF output uses a short ASCII summary. Use JSON for full text. The portfolio was developed with AI assistance for implementation, documentation, fixtures and testing. It represents a simulated case study and makes no claim of employment, audit authority or certification.
+Single-user synthetic lab. No real enforcement, authenticated approval, immutable audit log or certification. Never load sensitive data. AI-assisted development included design, implementation, fixture generation, documentation and tests. No client engagement or work experience is implied.

@@ -1,0 +1,22 @@
+{
+  "Dataset": "Northstar Paper / Synthetic",
+  "Report": "Risk committee decision",
+  "Risk": "1 / Supplier data exposure",
+  "Owner": "Procurement director",
+  "Inherent": "20",
+  "Baseline residual": "20",
+  "Simulated residual": "5",
+  "Appetite": "4",
+  "Tolerance": "13",
+  "Exposure": "Above appetite",
+  "Treatment": "Acceptance requires review",
+  "Rationale": "Below the delegated maximum",
+  "Control": "#63 Procurement / Unsafe data transfer",
+  "Evidence": "Signed transfer review",
+  "Effectiveness": "Effective",
+  "Action": "Review sharing agreements / Closed",
+  "Due": "2027-03-15",
+  "Escalation": "Committee review",
+  "Portfolio": "18 of 50 above appetite",
+  "Session trail": "6 / Procurement appetite 4 | 5 / control:63 retest Effective · Signed transfer review | 4 / #1 closed action only | 3 / #1 Accepted · Below the delegated maximum | 2 / #1 residual 5 | 1 / #1 residual 10"
+}
